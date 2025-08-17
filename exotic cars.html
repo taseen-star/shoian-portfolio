@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Exotic Cars — Premium Dealership</title>
+<style>
+:root{
+  --bg:#071018;
+  --card: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.03);
+  --accent:#00f6ff;
+  --accent-2:#ff6b6b;
+  --muted:#9fb3bc;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, 'Segoe UI', Roboto, sans-serif;background:var(--bg);color:#e9f6ff;-webkit-font-smoothing:antialiased}
+header{padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#6be7ff 60%);box-shadow:0 6px 30px rgba(0,246,255,0.08), inset 0 -6px 12px rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;font-weight:700;color:#042}
+nav{display:flex;gap:18px}
+nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;transition:all .2s}
+nav a:hover{color:#fff;background:rgba(255,255,255,0.02)}
+.hero{height:62vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="%23000"/><stop offset="1" stop-color="%2311222a"/></linearGradient></defs><rect width="100%" height="100%" fill="url(%23g)"/><g opacity="0.12"><path d="M0 700 C400 300 1200 100 1600 300 L1600 900 L0 900 Z" fill="%2300f6ff"/></g><g opacity="0.08"><path d="M0 500 C400 200 1200 0 1600 150 L1600 900 L0 900 Z" fill="%23ff6b6b"/></g><g transform="translate(200,250)" opacity="0.14"><rect x="0" y="220" rx="30" ry="30" width="1200" height="160" fill="%23ffffff"/></g></svg>');background-size:cover;background-position:center}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(3,6,10,0.25), rgba(3,6,10,0.6))}
+.hero-inner{position:relative;z-index:2;max-width:1100px;padding:48px;display:flex;gap:40px;align-items:center}
+.hero-copy{flex:1}
+.hero h1{margin:0;font-size:46px;letter-spacing:1px;color:#fff}
+.hero p.lead{margin:14px 0 22px;color:var(--muted);font-size:18px}
+.quotes{display:flex;flex-direction:column;gap:8px}
+.quote{font-weight:600;color:var(--accent);font-size:16px;padding:8px 12px;background:linear-gradient(90deg, rgba(0,246,255,0.06), rgba(255,107,107,0.03));border-radius:8px;display:inline-block}
+.cta{display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#6be7ff);color:#042;font-weight:700;border:none;cursor:pointer}
+.hero-visual{width:420px;height:260px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 18px 60px rgba(2,6,10,0.6);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-visual img{width:100%;height:100%;object-fit:cover}
+.container{max-width:1100px;margin:40px auto;padding:0 18px}
+.section-title{color:#cfeefb;margin:0 0 18px 0;font-size:22px}
+.grid{display:flex;flex-wrap:wrap;gap:18px}
+.card{background:var(--card);padding:14px;border-radius:12px;flex:1 1 300px;min-width:240px;cursor:pointer;transition:transform .22s, box-shadow .22s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.6)}
+.card .thumb{width:100%;height:160px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{margin:12px 0 6px}
+.specs{color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:6px}
+.specs .row{display:flex;gap:12px;flex-wrap:wrap}
+.specpill{background:rgba(255,255,255,0.02);padding:6px 8px;border-radius:8px;font-size:12px;color:var(--muted)}
+.footer{max-width:1100px;margin:40px auto;padding:16px;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.about .card{background:var(--glass)}
+/* Modal */
+.modal{position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6));display:none;align-items:center;justify-content:center;z-index:1000}
+.modal.show{display:flex}
+.modal-content{width:920px;max-width:95%;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:20px;display:flex;gap:20px}
+.modal-left{flex:1 1 480px}
+.modal-left img{width:100%;height:100%;max-height:520px;object-fit:cover;border-radius:10px}
+.modal-right{flex:0 0 320px;color:#dff7ff}
+.modal-right h2{margin-top:0}
+.modal-right ul{padding-left:18px}
+.close-btn{background:transparent;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+@media(max-width:900px){.hero-inner{flex-direction:column;align-items:flex-start}.hero-visual{width:100%;height:200px}.modal-content{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">EC</div>
+    <div style="line-height:1">
+      <div style="font-weight:700;font-size:16px">Exotic Cars</div>
+      <div style="font-size:12px;color:var(--muted)">Premium Dealership</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#" onclick="showSection('home')">Home</a>
+    <a href="#" onclick="showSection('types')">Vehicle Types</a>
+    <a href="#" onclick="showSection('about')">About</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1>Drive the future. Own the moment.</h1>
+      <p class="lead">Precision engineering, visionary design — every car in our collection is sculpted for pure emotion and absolute performance.</p>
+      <div class="quotes">
+        <div class="quote">"Where luxury meets uncompromising technology."</div>
+        <div class="quote">"Built for speed. Designed for lives that move faster."</div>
+        <div class="quote">"The road is the stage — make your entrance."</div>
+      </div>
+      <div style="margin-top:18px"><button class="cta" onclick="showSection('types')">Explore Models</button></div>
+    </div>
+    <div class="hero-visual" aria-hidden>
+      <!-- decorative SVG to ensure premium visual even without external images -->
+      <svg width="100%" height="100%" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#00f6ff" stop-opacity="0.8"/><stop offset="1" stop-color="#ff6b6b" stop-opacity="0.8"/></linearGradient></defs>
+        <rect fill="rgba(255,255,255,0.02)" width="100%" height="100%" rx="14"/>
+        <g transform="translate(30,90)"><path d="M40 150 C140 60 400 60 700 150 L740 170 L740 220 L40 220 Z" fill="url(#g1)" opacity="0.13"/><path d="M60 150 C150 80 330 70 680 140 L710 160 L710 190 L70 190 Z" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div id="types" class="container" style="display:block">
+  <h2 class="section-title">Vehicle Types</h2>
+  <div class="grid" id="type-grid"></div>
+</div>
+
+<div id="models" class="container" style="display:none">
+  <h2 class="section-title" id="model-title">Models</h2>
+  <div class="grid" id="model-list"></div>
+</div>
+
+<div id="about" class="container" style="display:none">
+  <h2 class="section-title">About Us</h2>
+  <div class="card about">
+    <p style="color:var(--muted);margin:0 0 8px 0">Exotic Cars is a premium car dealership blending modern design, elite service and hand-picked vehicles for discerning drivers.</p>
+    <p style="margin:0">Contact: <a href="mailto:waqas5746691@gmail.com" style="color:var(--accent)">waqas5746691@gmail.com</a></p>
+  </div>
+</div>
+
+<div class="footer"><div>© Exotic Cars</div><div style="color:var(--muted)">Made with care • Preview in browser</div></div>
+
+<!-- Modal for car details -->
+<div id="modal" class="modal" role="dialog" aria-hidden="true">
+  <div class="modal-content" role="document">
+    <div class="modal-left">
+      <button class="close-btn" onclick="closeModal()">✕</button>
+      <img id="modal-img" src="" alt="Car image"/>
+    </div>
+    <div class="modal-right">
+      <h2 id="modal-title">Model</h2>
+      <p id="modal-sub" style="color:var(--muted)"></p>
+      <ul id="modal-specs"></ul>
+      <div style="margin-top:12px"><a id="contact-email" href="mailto:waqas5746691@gmail.com" style="text-decoration:none;color:var(--accent)">Contact us about this car</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const brands = [
+    { key:'Toyota', label:'Toyota' },{ key:'Honda', label:'Honda' },{ key:'Hyundai', label:'Hyundai' },{ key:'BMW', label:'BMW' },{ key:'Mercedes', label:'Mercedes' }
+  ];
+
+  // Now using local image filenames (place these files in an "images/" folder next to this HTML file).
+  // I also expanded each model's specs to be much more detailed. If you want precise manufacturer specs I can update them if you provide values or allow web lookup.
+  const modelsDB = {
+    'Toyota':[
+      { name:'Corolla', image:'images/toyota_corolla.svg', subtitle:'Reliable hybrid-ready compact', specs:[ 'Engine: 1.8L Inline-4 (Hybrid option)', 'Power: 139 HP', 'Torque: 126 lb-ft', 'Transmission: CVT', 'Drivetrain: FWD', '0-60 mph: 9.2s (approx.)', 'Top speed: 120 mph (approx.)', 'Fuel economy: 30 city / 38 hwy (mpg, est.)', 'Curb weight: 2,915 lb (est.)', 'Seating: 5', 'Dimensions (L×W×H): 182.3" × 70.1" × 56.5"', 'Safety: 5-star (varies by market)', 'Price (est.): $24,000' ] },
+      { name:'Camry', image:'images/toyota_camry.svg', subtitle:'Comfort-driven executive sedan', specs:[ 'Engine: 2.5L Inline-4', 'Power: 203 HP', 'Torque: 184 lb-ft', 'Transmission: 8-speed automatic', 'Drivetrain: FWD/AWD options', '0-60 mph: 7.6s (approx.)', 'Top speed: 130 mph (approx.)', 'Fuel economy: 28 city / 39 hwy (mpg, est.)', 'Curb weight: 3,310 lb (est.)', 'Seating: 5', 'Dimensions (L×W×H): 192.1" × 72.4" × 56.9"', 'Safety: Advanced driver-assist suite included', 'Price (est.): $29,000' ] },
+      { name:'Land Cruiser', image:'images/toyota_land_cruiser.svg', subtitle:'Iconic off-road capability', specs:[ 'Engine: 4.6L V8', 'Power: 381 HP', 'Torque: 401 lb-ft', 'Transmission: 6-speed automatic', 'Drivetrain: 4WD', '0-60 mph: 6.9s (est.)', 'Top speed: 137 mph (est.)', 'Fuel economy: 16 city / 20 hwy (mpg, est.)', 'Curb weight: 5,820 lb (est.)', 'Seating: 7-8', 'Approach/Departure: Off-road tuned', 'Towing capacity: 8,500 lb (est.)', 'Price (est.): $85,000' ] }
+    ],
+    'Honda':[
+      { name:'Civic', image:'images/honda_civic.svg', subtitle:'Sporty compact with tech', specs:[ 'Engine: 1.5L Turbo', 'Power: 180 HP', 'Torque: 177 lb-ft', 'Transmission: CVT/6MT', 'Drivetrain: FWD', '0-60 mph: 7.2s (approx.)', 'Top speed: 131 mph (approx.)', 'Fuel economy: 32 city / 42 hwy (mpg, est.)', 'Curb weight: 2,855 lb (est.)', 'Seating: 5', 'Dimensions: 182.7" × 70.9" × 55.7"', 'Safety: Honda Sensing safety suite', 'Price (est.): $23,000' ] },
+      { name:'Accord', image:'images/honda_accord.svg', subtitle:'Refined mid-size sedan', specs:[ 'Engine: 2.0L Turbo', 'Power: 252 HP', 'Torque: 273 lb-ft', 'Transmission: 10-speed automatic', 'Drivetrain: FWD', '0-60 mph: 6.1s (approx.)', 'Top speed: 145 mph (approx.)', 'Fuel economy: 29 city / 35 hwy (mpg, est.)', 'Curb weight: 3,131 lb (est.)', 'Seating: 5', 'Dimensions: 192.2" × 73.3" × 57.1"', 'Safety: Top safety picks available', 'Price (est.): $33,000' ] },
+      { name:'CR-V', image:'images/honda_crv.svg', subtitle:'Versatile family SUV', specs:[ 'Engine: 1.5L Turbo', 'Power: 190 HP', 'Torque: 179 lb-ft', 'Transmission: CVT', 'Drivetrain: FWD/AWD options', '0-60 mph: 8.1s (approx.)', 'Top speed: 125 mph (approx.)', 'Fuel economy: 28 city / 34 hwy (mpg, est.)', 'Curb weight: 3,337 lb (est.)', 'Seating: 5', 'Cargo volume: 39.2 cu ft', 'Towing capacity: 1,500 lb (est.)', 'Price (est.): $28,000' ] }
+    ],
+    'Hyundai':[
+      { name:'Elantra', image:'images/hyundai_elantra.svg', subtitle:'Sharp, value-packed compact', specs:[ 'Engine: 2.0L Inline-4', 'Power: 147 HP', 'Torque: 132 lb-ft', 'Transmission: CVT', 'Drivetrain: FWD', '0-60 mph: 8.5s (approx.)', 'Top speed: 118 mph (approx.)', 'Fuel economy: 31 city / 41 hwy (mpg, est.)', 'Curb weight: 2,900 lb (est.)', 'Seating: 5', 'Dimensions: 184.1" × 71.9" × 56.9"', 'Warranty: 10-year/100k-mile powertrain (varies)', 'Price (est.): $20,000' ] },
+      { name:'Sonata', image:'images/hyundai_sonata.svg', subtitle:'Stylish tech-forward sedan', specs:[ 'Engine: 1.6L Turbo', 'Power: 180 HP', 'Torque: 195 lb-ft', 'Transmission: 8-speed automatic', 'Drivetrain: FWD', '0-60 mph: 7.8s (approx.)', 'Top speed: 130 mph (approx.)', 'Fuel economy: 27 city / 37 hwy (mpg, est.)', 'Curb weight: 3,150 lb (est.)', 'Seating: 5', 'Infotainment: Large touchscreen, wireless Apple/Android', 'Safety: Advanced driver-assist', 'Price (est.): $25,000' ] },
+      { name:'Tucson', image:'images/hyundai_tucson.svg', subtitle:'Smart compact SUV', specs:[ 'Engine: 2.5L Inline-4', 'Power: 187 HP', 'Torque: 178 lb-ft', 'Transmission: 8-speed automatic', 'Drivetrain: FWD/AWD options', '0-60 mph: 8.6s (approx.)', 'Top speed: 120 mph (approx.)', 'Fuel economy: 26 city / 33 hwy (mpg, est.)', 'Curb weight: 3,400 lb (est.)', 'Seating: 5', 'Cargo volume: 38.7 cu ft', 'Warranty: 5-year/60k-mile', 'Price (est.): $27,000' ] }
+    ],
+    'BMW':[
+      { name:'3 Series', image:'images/bmw_3_series.svg', subtitle:'Driver-focused luxury sedan', specs:[ 'Engine: 2.0L Turbo', 'Power: 255 HP', 'Torque: 295 lb-ft', 'Transmission: 8-speed automatic', 'Drivetrain: RWD/AWD options', '0-60 mph: 5.6s (approx.)', 'Top speed: 155 mph (limited)', 'Fuel economy: 26 city / 36 hwy (mpg, est.)', 'Curb weight: 3,580 lb (est.)', 'Seating: 5', 'Chassis: Sport-tuned suspension', 'Price (est.): $42,000' ] },
+      { name:'5 Series', image:'images/bmw_5_series.svg', subtitle:'Executive performance and comfort', specs:[ 'Engine: 3.0L Turbo', 'Power: 335 HP', 'Torque: 369 lb-ft', 'Transmission: 8-speed automatic', 'Drivetrain: RWD/AWD options', '0-60 mph: 4.8s (approx.)', 'Top speed: 155 mph (limited)', 'Fuel economy: 22 city / 30 hwy (mpg, est.)', 'Curb weight: 3,900 lb (est.)', 'Seating: 5', 'Luxury: Heated/ventilated seats, advanced drive modes', 'Price (est.): $55,000' ] },
+      { name:'X5', image:'images/bmw_x5.svg', subtitle:'Performance SUV with presence', specs:[ 'Engine: 3.0L Turbo', 'Power: 335 HP', 'Torque: 330 lb-ft', 'Transmission: 8-speed automatic', 'Drivetrain: AWD', '0-60 mph: 5.3s (approx.)', 'Top speed: 148 mph (approx.)', 'Fuel economy: 21 city / 26 hwy (mpg, est.)', 'Curb weight: 4,500 lb (est.)', 'Seating: 5-7 options', 'Towing capacity: 7,200 lb (est.)', 'Price (est.): $68,000' ] }
+    ],
+    'Mercedes':[
+      { name:'C-Class', image:'images/mercedes_c_class.svg', subtitle:'Elegant daily luxury', specs:[ 'Engine: 2.0L Turbo', 'Power: 255 HP', 'Torque: 273 lb-ft', 'Transmission: 9-speed automatic', 'Drivetrain: RWD/AWD options', '0-60 mph: 5.8s (approx.)', 'Top speed: 150 mph (approx.)', 'Fuel economy: 25 city / 34 hwy (mpg, est.)', 'Curb weight: 3,500 lb (est.)', 'Seating: 5', 'Luxury: Ambient lighting, advanced infotainment', 'Price (est.): $41,000' ] },
+      { name:'E-Class', image:'images/mercedes_e_class.svg', subtitle:'Business-class refinement', specs:[ 'Engine: 3.0L Turbo', 'Power: 362 HP', 'Torque: 369 lb-ft', 'Transmission: 9-speed automatic', 'Drivetrain: RWD/AWD options', '0-60 mph: 4.9s (approx.)', 'Top speed: 155 mph (limited)', 'Fuel economy: 22 city / 30 hwy (mpg, est.)', 'Curb weight: 3,900 lb (est.)', 'Seating: 5', 'Safety: Advanced active safety systems', 'Price (est.): $57,000' ] },
+      { name:'GLC', image:'images/mercedes_glc.svg', subtitle:'Versatile premium SUV', specs:[ 'Engine: 2.0L Turbo', 'Power: 255 HP', 'Torque: 273 lb-ft', 'Transmission: 9-speed automatic', 'Drivetrain: AWD', '0-60 mph: 6.1s (approx.)', 'Top speed: 143 mph (approx.)', 'Fuel economy: 22 city / 28 hwy (mpg, est.)', 'Curb weight: 4,100 lb (est.)', 'Seating: 5', 'Cargo: Practical luxury', 'Price (est.): $50,000' ] }
+    ]
+  };
+
+  // safe SVG placeholder used if an expected file is missing; but we will also create named placeholders you can download from the preview.
+  const svgPlaceholder = 'data:image/svg+xml;utf8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700"%3E%3Crect width="100%25" height="100%25" fill="%230b1014"/%3E%3Ctext x="50%25" y="48%25" fill="%23a9c6cf" font-size="28" font-family="Verdana" text-anchor="middle" dy="8"%3EImage%20unavailable%3C/text%3E%3C/text%3E%3C/svg%3E';
+
+  // render brand cards
+  const typeGrid = document.getElementById('type-grid');
+  brands.forEach(b => {
+    const c = document.createElement('div'); c.className='card'; c.tabIndex=0;
+    c.innerHTML = `<h3 style="margin:0">${b.label}</h3><p style="color:var(--muted);margin:6px 0 0 0;font-size:13px">Explore ${b.label} models</p>`;
+    c.addEventListener('click',()=> showModels(b.key));
+    c.addEventListener('keydown',(e)=>{ if(e.key==='Enter') showModels(b.key)});
+    typeGrid.appendChild(c);
+  });
+
+  function showSection(id){
+    document.getElementById('home').style.display = id==='home'? 'flex':'none';
+    document.getElementById('types').style.display = id==='types'? 'block':'none';
+    document.getElementById('models').style.display = id==='models'? 'block':'none';
+    document.getElementById('about').style.display = id==='about'? 'block':'none';
+    if(id==='types'){ const f = document.querySelector('#type-grid .card'); if(f) f.focus(); }
+  }
+
+  function showModels(brand){
+    const modelList = document.getElementById('model-list'); modelList.innerHTML='';
+    document.getElementById('model-title').textContent = brand + ' Models';
+    const arr = modelsDB[brand] || [];
+    arr.forEach(car=>{
+      const card = document.createElement('div'); card.className='card';
+      const thumb = document.createElement('div'); thumb.className='thumb';
+      const img = document.createElement('img'); img.src=car.image; img.alt=car.name; img.loading='lazy';
+      img.onerror = function(){ this.onerror=null; this.src = svgPlaceholder; };
+      thumb.appendChild(img);
+      const h = document.createElement('h3'); h.textContent = car.name;
+      const subtitle = document.createElement('div'); subtitle.style.color='var(--muted)'; subtitle.style.fontSize='13px'; subtitle.textContent=car.subtitle;
+      const specsWrap = document.createElement('div'); specsWrap.className='specs';
+      const row = document.createElement('div'); row.className='row';
+      // show first 4 specs as pills
+      (car.specs.slice(0,4)).forEach(s=>{ const p=document.createElement('div'); p.className='specpill'; p.textContent=s; row.appendChild(p); });
+      specsWrap.appendChild(row);
+      card.appendChild(thumb); card.appendChild(h); card.appendChild(subtitle); card.appendChild(specsWrap);
+      card.addEventListener('click',()=> openModal(car));
+      modelList.appendChild(card);
+    });
+    showSection('models'); window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  // modal
+  const modal = document.getElementById('modal');
+  function openModal(car){
+    document.getElementById('modal-img').src = car.image; document.getElementById('modal-img').alt = car.name;
+    document.getElementById('modal-img').onerror = function(){ this.onerror=null; this.src = svgPlaceholder; };
+    document.getElementById('modal-title').textContent = car.name;
+    document.getElementById('modal-sub').textContent = car.subtitle;
+    const ul = document.getElementById('modal-specs'); ul.innerHTML='';
+    car.specs.forEach(s=>{ const li=document.createElement('li'); li.textContent=s; ul.appendChild(li); });
+    modal.classList.add('show'); modal.setAttribute('aria-hidden','false');
+  }
+  function closeModal(){ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); }
+  modal.addEventListener('click',(e)=>{ if(e.target===modal) closeModal(); });
+
+  // initial
+  showSection('types');
+</script>
+</body>
+</html>
